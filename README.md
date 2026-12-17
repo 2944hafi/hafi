@@ -1,18 +1,25 @@
-# Hafi — Rwanda's neighbourhood marketplace
+# Hafi — Rwanda's community marketplace
 
-Hafi connects university students, local businesses and communities across Rwanda. The full starter source is supplied as `hafi-complete.zip` in the ChatGPT conversation.
+Hafi helps students, local businesses and communities in Rwanda discover and post products, accommodation and services.
 
-## Project
-- React + Vite marketplace interface (`frontend/`)
-- Express API with JWT authentication (`backend/`)
-- PostgreSQL/PostGIS schema (`db/schema.sql`)
-- Optional OpenAI-powered Hafi assistant endpoint (`POST /ai/chat`)
+## Stack
+- React + Vite frontend
+- Supabase Auth for email/password accounts
+- Supabase Postgres for marketplace listings
+- Row Level Security: public can browse active listings; signed-in sellers can manage only their own listings
 
-## Run locally
-Unzip the project. Create a PostgreSQL database with PostGIS and apply `db/schema.sql`. In `backend/`, run `npm install`, copy `../.env.example` to `.env`, set `DATABASE_URL` and a strong `JWT_SECRET`, then run `npm run dev`. In `frontend/`, run `npm install` and `npm run dev`.
+## Connect Supabase
+1. In your Supabase project, open **SQL Editor** and run all of `supabase/schema.sql`.
+2. In **Project Settings → API** (or **Data API**), copy the Project URL and publishable key (or legacy anon key).
+3. Copy `.env.example` to `.env` in the project root and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+4. Never put a service-role key or database password in frontend variables or GitHub.
 
-## AI setup
-Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL` in the backend environment. Keep the key server-side. The AI endpoint requires a Hafi JWT bearer token. OpenAI API usage is billed separately from a ChatGPT subscription.
+## Run
+```bash
+npm install
+npm run dev
+```
+Run `npm run build` for a production build.
 
-## Production checklist
-The starter UI contains sample listings; connect the UI forms and listing cards to the API before launch. Configure production CORS, HTTPS, rate limiting, validation, logging, backups and deployment environment variables. Payments and mobile-money processing are not enabled.
+## Current scope
+Marketplace browsing, search, category filters, session-only saved items, email sign-in/sign-up and authenticated listing creation. Demo listings appear until Supabase environment variables are configured. Payments, chat, delivery and order processing are not yet integrated.
