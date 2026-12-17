@@ -1,4 +1,4 @@
--- Hafi marketplace schema. Run in Supabase SQL Editor.
+-- Hafi marketplace schema. Safe to run repeatedly in Supabase SQL Editor.
 create extension if not exists pgcrypto;
 create table if not exists public.listings (
  id uuid primary key default gen_random_uuid(),
@@ -8,10 +8,14 @@ create table if not exists public.listings (
  price numeric(14,2) not null check (price >= 0),
  category text not null check (category in ('Electronics','Housing','Services','Fashion','Books')),
  location text not null,
+ image_url text,
+ seller_whatsapp text,
  status text not null default 'active' check (status in ('active','sold','hidden')),
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now()
 );
+alter table public.listings add column if not exists image_url text;
+alter table public.listings add column if not exists seller_whatsapp text;
 create index if not exists listings_status_created_idx on public.listings(status,created_at desc);
 create index if not exists listings_category_idx on public.listings(category);
 alter table public.listings enable row level security;
